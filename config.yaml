@@ -1,0 +1,46 @@
+# SAITS Data Imputation Configuration
+
+data:
+  # Path to the input dataset (CSV file with shape [samples, time_steps, features])
+  # or a 3-D numpy file .npy)
+  input_path: "data/dataset.npy"
+  # Fraction of values to artificially mask for evaluation (0.0 – 1.0)
+  missing_rate: 0.1
+  # Random seed used when generating artificial missingness
+  random_seed: 42
+
+model:
+  # Number of time steps in each sample window
+  n_steps: 24
+  # Number of features (variables) per time step
+  n_features: 6
+  # Number of SAITS encoder layers
+  n_layers: 2
+  # Dimensionality of the model embedding
+  d_model: 256
+  # Number of attention heads
+  n_heads: 4
+  # Dimensionality of attention key vectors (d_model / n_heads is a good default)
+  d_k: 64
+  # Dimensionality of attention value vectors
+  d_v: 64
+  # Dimensionality of the feed-forward layer
+  d_ffn: 128
+  # Dropout probability
+  dropout: 0.1
+  # Diagonal attention mask (True for SAITS-specific masking)
+  attn_dropout: 0.0
+
+training:
+  # Number of training epochs
+  epochs: 100
+  # Mini-batch size
+  batch_size: 32
+  # Learning rate for Adam optimizer
+  learning_rate: 0.001
+  # Device: "cpu" or "cuda"
+  device: "cpu"
+  # Directory where trained model weights are saved
+  saving_path: "results/saits_model"
+  # Model file used during inference (leave empty to use saving_path)
+  model_path: ""
